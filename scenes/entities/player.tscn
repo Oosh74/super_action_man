@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://pbmoqjvodepq"]
+
+[ext_resource type="Script" uid="uid://bq4jl7xyd15sa" path="res://scenes/entities/player.gd" id="1_ucweq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qees"]
+radius = 17.0
+height = 80.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1996500228]
+script = ExtResource("1_ucweq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=685718496]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=980160115]
+shape = SubResource("CapsuleShape2D_0qees")
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=2123989302]
+wait_time = 2.0
+one_shot = true

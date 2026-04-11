@@ -1,5 +1,5 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1775699721
+::res://::1775914344
 icon.svg::CompressedTexture2D::1429436240292573616::1754644608::1775698808::1::::<><><>0<>0<>ccecb6d116f478d83ba11a05621eecc6<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://audio/::1775698808
 explosion.wav::AudioStreamWAV::8520701739150140921::1751274733::1775698808::1::::<><><>0<>0<>ba6b46c719f1c417b816706385704096<>res://.godot/imported/explosion.wav-0707ec12f62a9d18c58097af49e20ddc.sample::
@@ -24,8 +24,9 @@ subway.png::CompressedTexture2D::7063768793734078734::1753687417::1775698808::1:
 walls.png::CompressedTexture2D::5210417750163010353::1753687417::1775698808::1::::<><><>0<>0<>cf9580baaf50dc17457f3c6d7d99c216<>res://.godot/imported/walls.png-dea74c9af9439b66acaa7571440dc19b.ctex::
 ::res://graphics/ui/::1775698808
 crosshair.png::CompressedTexture2D::1023349716968489508::1753687638::1775698808::1::::<><><>0<>0<>5df7b8a357ed8b1d930035cb4183af01<>res://.godot/imported/crosshair.png-f0205b0c1e6743ea913769b9d5b31592.ctex::
-::res://scenes/::1775699882
-::res://scenes/entities/::0
-player.tscn::PackedScene::1055651492602229366::1775699882::0::1::::<><><>0<>0<><>::
-::res://scenes/levels/::1775699848
-level.tscn::PackedScene::8251806156095559245::1775699848::0::1::::<><><>0<>0<><>::
+::res://scenes/::1775699898
+::res://scenes/entities/::1775703410
+player.gd::GDScript::3569876950810427292::1775703372::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.tscn::PackedScene::1055651492602229366::1775703410::0::1::::<><><>0<>0<><>::uid://bq4jl7xyd15sa::::res://scenes/entities/player.gd
+::res://scenes/levels/::1775702608
+level.tscn::PackedScene::8251806156095559245::1775702608::0::1::::<><><>0<>0<><>::uid://pbmoqjvodepq::::res://scenes/entities/player.tscn

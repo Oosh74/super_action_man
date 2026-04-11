@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://dptiboknmyklp"]
 
 [ext_resource type="PackedScene" uid="uid://pbmoqjvodepq" path="res://scenes/entities/player.tscn" id="1_377w7"]
+[ext_resource type="Script" uid="uid://dsqbwxwg7wwh6" path="res://scenes/levels/level.gd" id="1_bovvr"]
+[ext_resource type="Texture2D" uid="uid://umouuttstq53" path="res://icon.svg" id="2_b2cq8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ftxyw"]
 size = Vector2(921, 445)
 
 [node name="Level" type="Node2D" unique_id=1874099855]
+script = ExtResource("1_bovvr")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1070746541]
 
@@ -13,9 +16,18 @@ size = Vector2(921, 445)
 position = Vector2(584, 381)
 shape = SubResource("RectangleShape2D_ftxyw")
 
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=15501068]
+position = Vector2(581.5, 380)
+scale = Vector2(7.1796875, 3.484375)
+texture = ExtResource("2_b2cq8")
+
 [node name="Entities" type="Node2D" parent="." unique_id=130820398]
 
 [node name="Player" parent="Entities" unique_id=1996500228 instance=ExtResource("1_377w7")]
 position = Vector2(287, 53)
 gravity = 1000
 jump_strength = 400
+
+[node name="Bullets" type="Node2D" parent="." unique_id=1089002693]
+
+[connection signal="shoot" from="Entities/Player" to="." method="_on_player_shoot"]

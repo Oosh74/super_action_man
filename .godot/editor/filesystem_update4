@@ -1,3 +1,6 @@
 res://scenes/levels/level.tscn
-res://scenes/entities/player.tscn
 res://scenes/entities/player.gd
+res://scenes/entities/player.tscn
+res://scenes/levels/level.gd
+res://scenes/entities/bullet.tscn
+res://scenes/entities/bullet.gd

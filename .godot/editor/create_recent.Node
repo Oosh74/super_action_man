@@ -1,6 +1,7 @@
-Sprite2D
-AnimationPlayer
+TileMapLayer
 Node2D
+AnimationPlayer
+Sprite2D
 CollisionShape2D
 Area2D
 Timer

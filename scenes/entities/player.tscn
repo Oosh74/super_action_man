@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bq4jl7xyd15sa" path="res://scenes/entities/player.gd" id="1_ucweq"]
 [ext_resource type="Texture2D" uid="uid://de5wf7al0hknv" path="res://graphics/characters/player.png" id="2_08t41"]
+[ext_resource type="Texture2D" uid="uid://otyoj5px7yk7" path="res://graphics/ui/crosshair.png" id="3_1ie0h"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qees"]
 radius = 8.0
@@ -80,6 +81,8 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=1996500228]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_ucweq")
 gravity = 100
 jump_strength = 200
@@ -113,3 +116,7 @@ frame = 1
 root_node = NodePath("../Legs")
 libraries/ = SubResource("AnimationLibrary_1ie0h")
 autoplay = &"idle"
+
+[node name="Marker" type="Sprite2D" parent="." unique_id=1615265672]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_1ie0h")

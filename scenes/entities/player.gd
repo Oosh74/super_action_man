@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
-const SPEED := 50
 var direction_x := 0.0
-const gun_directions = {
+
+const SPEED := 50
+const GUN_DIRECTIONS = {
 	Vector2i(1,0): 0,
 	Vector2i(1,1): 1,
 	Vector2i(0, 1): 2,
@@ -20,8 +21,11 @@ const gun_directions = {
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var legs: Sprite2D = $Legs
 @onready var torso: Sprite2D = $Torso
+@onready var marker: Sprite2D = $Marker
+
 
 signal shoot(pos: Vector2, dir: Vector2)
+
 
 func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
@@ -30,6 +34,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	handle_animation()
 	handle_torso()
+	update_marker()
 
 func get_input():
 	direction_x= Input.get_axis("left", "right")
@@ -38,6 +43,10 @@ func get_input():
 	if Input.is_action_just_pressed("shoot") and reload_timer.time_left == 0:
 		shoot.emit(position, get_local_mouse_position().normalized())
 		reload_timer.start()
+		var tween = get_tree().create_tween()
+		tween.tween_property(marker, "scale", Vector2(0.1, 0.1), 0.2)
+		tween.tween_property(marker, "scale", Vector2(0.5, 0.5), 0.4)
+
 
 func apply_gravity(delta):
 	velocity.y += gravity * delta
@@ -57,11 +66,12 @@ func handle_animation():
 	elif direction_x > 0:
 		legs.flip_h = false
 
+
 func handle_torso():
 	var raw_dir = get_local_mouse_position().normalized()
 	var adjusted_dir = Vector2i(round(raw_dir.x), round(raw_dir.y))
-	torso.frame = gun_directions[adjusted_dir]
-	
-	
-	
-	
+	torso.frame = GUN_DIRECTIONS[adjusted_dir]
+
+
+func update_marker():
+	marker.position = get_local_mouse_position().normalized() * 40
